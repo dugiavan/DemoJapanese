@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1225">
+  <title>日本語 · Học Tiếng Nhật</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Antique+Soft&family=Sora:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f0b1a;
+      --bg-mid: #1a1225;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-2: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hi: rgba(255, 255, 255, 0.18);
+
+      --sakura: #f4a0b5;
+      --sakura-dim: rgba(244, 160, 181, 0.18);
+      --gold: #e8c97a;
+      --gold-dim: rgba(232, 201, 122, 0.15);
+      --indigo: #7b8fd4;
+      --indigo-dim: rgba(123, 143, 212, 0.15);
+      --jade: #6ec8a0;
+      --jade-dim: rgba(110, 200, 160, 0.15);
+
+      --text-1: #f0eaf8;
+      --text-2: #a09abf;
+      --text-3: #5c5680;
+
+      --radius-card: 32px;
+      --radius-sm: 16px;
+      --radius-xs: 10px;
+
+      --font-jp: 'Zen Antique Soft', 'Noto Serif JP', serif;
+      --font-ui: 'Sora', sans-serif;
+      --font-kana: 'Noto Sans JP', sans-serif;
+
+      /* Responsive sizes */
+      --card-max: 460px;
+      --kanji-size: clamp(62px, 15vw, 90px);
+      --meaning-size: clamp(26px, 6vw, 40px);
+      --kana-size: clamp(16px, 3.8vw, 22px);
+      --romaji-size: clamp(13px, 2.8vw, 17px);
+    }
+
+    /* ── TABLET OVERRIDES ── */
+    @media (min-width: 600px) {
+      :root {
+        --card-max: 540px;
+        --kanji-size: clamp(72px, 10vw, 100px);
+        --meaning-size: clamp(30px, 5vw, 48px);
+        --kana-size: clamp(18px, 3vw, 26px);
+        --romaji-size: clamp(14px, 2.2vw, 20px);
+      }
+    }
+
+    @media (min-width: 900px) {
+      :root {
+        --card-max: 620px;
+        --kanji-size: 96px;
+        --meaning-size: 48px;
+        --kana-size: 26px;
+        --romaji-size: 18px;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-ui);
+      color: var(--text-1);
+      user-select: none;
+      -webkit-user-select: none;
+      background: var(--bg-deep);
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      position: relative;
+    }
+
+    /* ── BACKGROUND LAYERS ── */
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(244, 160, 181, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 90%, rgba(123, 143, 212, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 50% 50%, rgba(232, 201, 122, 0.05) 0%, transparent 70%),
+        linear-gradient(170deg, #0f0b1a 0%, #150e22 40%, #110c1e 100%);
+      pointer-events: none;
+    }
+
+    /* Ink wash effect */
+    .bg-ink {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle 300px at 10% 80%, rgba(110, 200, 160, 0.06) 0%, transparent 70%),
+        radial-gradient(circle 200px at 90% 20%, rgba(244, 160, 181, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      animation: inkDrift 30s ease-in-out infinite alternate;
+    }
+
+    @keyframes inkDrift {
+      0% {
+        opacity: 0.7;
+        transform: scale(1) translateY(0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.05) translateY(-12px);
+      }
+    }
+
+    /* Floating sakura petals */
+    .petals-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      width: 6px;
+      height: 8px;
+      background: radial-gradient(ellipse, rgba(244, 160, 181, 0.55), rgba(244, 160, 181, 0.15));
+      border-radius: 50% 0 50% 0;
+      animation: petalFall linear infinite;
+      opacity: 0;
+    }
+
+    .petal:nth-child(1) {
+      left: 8%;
+      animation-duration: 14s;
+      animation-delay: 0s;
+      width: 5px;
+      height: 7px;
+    }
+
+    .petal:nth-child(2) {
+      left: 18%;
+      animation-duration: 18s;
+      animation-delay: 2s;
+    }
+
+    .petal:nth-child(3) {
+      left: 30%;
+      animation-duration: 12s;
+      animation-delay: 5s;
+      width: 4px;
+      height: 6px;
+    }
+
+    .petal:nth-child(4) {
+      left: 45%;
+      animation-duration: 20s;
+      animation-delay: 1s;
+    }
+
+    .petal:nth-child(5) {
+      left: 60%;
+      animation-duration: 15s;
+      animation-delay: 7s;
+      width: 5px;
+      height: 7px;
+    }
+
+    .petal:nth-child(6) {
+      left: 72%;
+      animation-duration: 17s;
+      animation-delay: 3s;
+    }
+
+    .petal:nth-child(7) {
+      left: 85%;
+      animation-duration: 13s;
+      animation-delay: 9s;
+      width: 4px;
+      height: 6px;
+    }
+
+    .petal:nth-child(8) {
+      left: 94%;
+      animation-duration: 19s;
+      animation-delay: 4s;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-20px) rotate(0deg) translateX(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.7;
+      }
+
+      90% {
+        opacity: 0.4;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(540deg) translateX(40px);
+        opacity: 0;
+      }
+    }
+
+    /* ── HEADER ── */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      padding-top: max(14px, env(safe-area-inset-top, 14px));
+      background: rgba(15, 11, 26, 0.6);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 600px) {
+      .header {
+        padding: 18px 32px;
+        padding-top: max(18px, env(safe-area-inset-top, 18px));
+      }
+    }
+
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-kanji {
+      font-family: var(--font-jp);
+      font-size: 28px;
+      font-weight: 400;
+      color: var(--sakura);
+      line-height: 1;
+      filter: drop-shadow(0 0 12px rgba(244, 160, 181, 0.4));
+    }
+
+    @media (min-width: 600px) {
+      .brand-kanji {
+        font-size: 34px;
+      }
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-1);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    @media (min-width: 600px) {
+      .brand-title {
+        font-size: 15px;
+      }
+
+      .brand-sub {
+        font-size: 10px;
+      }
+    }
+
+    /* Streak badge */
+    .streak-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(232, 201, 122, 0.25);
+      border-radius: 99px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      transition: transform 0.2s;
+    }
+
+    .streak-badge:active {
+      transform: scale(0.92);
+    }
+
+    @media (min-width: 600px) {
+      .streak-badge {
+        font-size: 13px;
+        padding: 6px 14px;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(.34, 1.56, .64, 1), background 0.2s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.87);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .icon-btn svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-2);
+    }
+
+    @media (min-width: 600px) {
+      .icon-btn {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+      }
+
+      .icon-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    /* ── SCENE ── */
+    .scene {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      padding: 80px 18px 96px;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 600px) {
+      .scene {
+        padding: 96px 32px 110px;
+      }
+    }
+
+    /* Writing system pills */
+    .ws-pills {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 600px) {
+      .ws-pills {
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+    }
+
+    .ws-pill {
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--text-3);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .ws-pill.active {
+      color: var(--bg-deep);
+      border-color: transparent;
+      transform: scale(1.05);
+    }
+
+    .ws-pill.active.kanji {
+      background: var(--sakura);
+      box-shadow: 0 0 14px rgba(244, 160, 181, 0.4);
+    }
+
+    .ws-pill.active.hira {
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(232, 201, 122, 0.4);
+    }
+
+    .ws-pill.active.kata {
+      background: var(--indigo);
+      box-shadow: 0 0 14px rgba(123, 143, 212, 0.4);
+      color: #fff;
+    }
+
+    .ws-pill.active.vocab {
+      background: var(--jade);
+      box-shadow: 0 0 14px rgba(110, 200, 160, 0.4);
+    }
+
+    .ws-pill:active {
+      transform: scale(0.94);
+    }
+
+    @media (min-width: 600px) {
+      .ws-pill {
+        padding: 6px 16px;
+        font-size: 11px;
+      }
+    }
+
+    /* ── FLIP CARD ── */
+    .card-container {
+      width: 100%;
+      max-width: var(--card-max);
+      perspective: 1400px;
+    }
+
+    .flipcard {
+      width: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(.22, 1, .36, 1);
+      cursor: pointer;
+    }
+
+    .flipcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      width: 100%;
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      border: 1px solid var(--border-hi);
+      box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.06) inset,
+        0 -1px 0 rgba(0, 0, 0, 0.3) inset,
+        0 24px 80px rgba(0, 0, 0, 0.5),
+        0 4px 24px rgba(0, 0, 0, 0.3);
+      padding: 36px 28px 32px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: min(360px, 48vw);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 600px) {
+      .card-face {
+        padding: 48px 44px 44px;
+        min-height: 400px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .card-face {
+        min-height: 440px;
+        padding: 56px 56px 48px;
+      }
+    }
+
+    /* Subtle noise texture */
+    .card-face::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      border-radius: var(--radius-card);
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* Accent glow line at top */
+    .card-face::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(244, 160, 181, 0.6), transparent);
+      border-radius: 99px;
+    }
+
+    .card-back {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: rotateY(180deg);
+    }
+
+    /* FRONT content */
+    .tap-hint {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tap-hint::before,
+    .tap-hint::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--text-3));
+      opacity: 0.4;
+    }
+
+    .tap-hint::after {
+      background: linear-gradient(90deg, var(--text-3), transparent);
+    }
+
+    @media (min-width: 600px) {
+      .tap-hint {
+        font-size: 10px;
+        margin-bottom: 30px;
+      }
+    }
+
+    .jp-word {
+      font-family: var(--font-jp);
+      font-size: var(--kanji-size);
+      font-weight: 400;
+      color: var(--text-1);
+      line-height: 1;
+      margin-bottom: 20px;
+      letter-spacing: 0.06em;
+      text-align: center;
+      filter: drop-shadow(0 0 30px rgba(244, 160, 181, 0.15));
+      transition: filter 0.4s;
+    }
+
+    .jp-word:hover {
+      filter: drop-shadow(0 0 40px rgba(244, 160, 181, 0.3));
+    }
+
+    .kana-row {
+      font-family: var(--font-kana);
+      font-size: var(--kana-size);
+      font-weight: 300;
+      color: var(--sakura);
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .romaji {
+      font-family: var(--font-ui);
+      font-size: var(--romaji-size);
+      font-weight: 400;
+      color: var(--text-3);
+      letter-spacing: 0.12em;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .word-type-badge {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sakura);
+      background: var(--sakura-dim);
+      border: 1px solid rgba(244, 160, 181, 0.2);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+
+    @media (min-width: 600px) {
+      .word-type-badge {
+        font-size: 10px;
+        padding: 5px 14px;
+      }
+    }
+
+    /* JLPT badge */
+    .jlpt-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--gold-dim);
+      border: 1px solid rgba(232, 201, 122, 0.2);
+      color: var(--gold);
+    }
+
+    @media (min-width: 600px) {
+      .jlpt-badge {
+        font-size: 10px;
+        top: 20px;
+        right: 20px;
+      }
+    }
+
+    /* BACK content */
+    .meaning-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .meaning-label {
+        font-size: 10px;
+        margin-bottom: 18px;
+      }
+    }
+
+    .vn-meaning {
+      font-size: var(--meaning-size);
+      font-weight: 700;
+      color: var(--text-1);
+      text-align: center;
+      margin-bottom: 6px;
+      line-height: 1.15;
+    }
+
+    .vn-meaning-alt {
+      font-size: clamp(12px, 2.5vw, 16px);
+      font-weight: 400;
+      color: var(--text-2);
+      text-align: center;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .examples-divider {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, transparent, var(--border-hi), transparent);
+      margin-bottom: 18px;
+    }
+
+    .examples-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 160px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .examples-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 600px) {
+      .examples-list {
+        max-height: 200px;
+        gap: 12px;
+      }
+    }
+
+    .example-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      text-align: left;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .example-item:hover {
+      border-color: var(--border-hi);
+      background: var(--surface-2);
+    }
+
+    .example-jp {
+      font-family: var(--font-kana);
+      font-size: clamp(13px, 3vw, 15px);
+      font-weight: 400;
+      color: var(--text-1);
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .example-vn {
+      font-size: clamp(11px, 2.5vw, 13px);
+      font-weight: 400;
+      color: var(--text-2);
+      font-style: italic;
+    }
+
+    @media (min-width: 600px) {
+      .example-item {
+        padding: 13px 18px;
+      }
+
+      .example-jp {
+        font-size: 16px;
+      }
+
+      .example-vn {
+        font-size: 13px;
+      }
+    }
+
+    /* ── CONTROLS ── */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .controls-row {
+        gap: 22px;
+        margin-top: 28px;
+      }
+    }
+
+    .nav-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(.34, 1.56, .64, 1), background 0.2s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-btn:active {
+      transform: scale(0.85);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+      color: var(--text-2);
+    }
+
+    @media (min-width: 600px) {
+      .nav-btn {
+        width: 58px;
+        height: 58px;
+      }
+
+      .nav-btn svg {
+        width: 22px;
+        height: 22px;
+      }
+    }
+
+    .speaker-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(244, 160, 181, 0.2), rgba(244, 160, 181, 0.08));
+      border: 1px solid rgba(244, 160, 181, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(.34, 1.56, .64, 1);
+      box-shadow: 0 0 24px rgba(244, 160, 181, 0.1), 0 4px 20px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .speaker-btn:active {
+      transform: scale(0.87);
+    }
+
+    .speaker-btn svg {
+      width: 24px;
+      height: 24px;
+      color: var(--sakura);
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 600px) {
+      .speaker-btn {
+        width: 72px;
+        height: 72px;
+      }
+
+      .speaker-btn svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    .speaker-btn.speaking::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--sakura);
+      opacity: 0;
+      animation: speakPulse 0.8s ease-out forwards;
+    }
+
+    @keyframes speakPulse {
+      0% {
+        opacity: 0.8;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.6);
+      }
+    }
+
+    /* Swipe hint */
+    .swipe-hint {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-3);
+      letter-spacing: 0.06em;
+      opacity: 0.7;
+    }
+
+    .swipe-hint span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Card transition animations */
+    .card-container.slide-left .flipcard {
+      animation: slideLeft 0.4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .card-container.slide-right .flipcard {
+      animation: slideRight 0.4s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @keyframes slideLeft {
+      0% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+      }
+
+      40% {
+        transform: translateX(-70px) scale(0.92);
+        opacity: 0;
+      }
+
+      41% {
+        transform: translateX(70px) scale(0.92);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideRight {
+      0% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+      }
+
+      40% {
+        transform: translateX(70px) scale(0.92);
+        opacity: 0;
+      }
+
+      41% {
+        transform: translateX(-70px) scale(0.92);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translateX(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ── PROGRESS BAR ── */
+    .progress-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 12px 20px;
+      padding-bottom: max(16px, env(safe-area-inset-bottom, 16px));
+      background: rgba(15, 11, 26, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (min-width: 600px) {
+      .progress-wrap {
+        padding: 16px 32px;
+        padding-bottom: max(20px, env(safe-area-inset-bottom, 20px));
+      }
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .unit-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-3);
+    }
+
+    .card-counter {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-2);
+    }
+
+    .card-counter strong {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-1);
+    }
+
+    @media (min-width: 600px) {
+      .unit-label {
+        font-size: 11px;
+      }
+
+      .card-counter {
+        font-size: 14px;
+      }
+
+      .card-counter strong {
+        font-size: 18px;
+      }
+    }
+
+    .progress-track {
+      height: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sakura), var(--gold));
+      border-radius: 99px;
+      transition: width 0.55s cubic-bezier(.22, 1, .36, 1);
+      box-shadow: 0 0 8px rgba(244, 160, 181, 0.4);
+    }
+
+    /* ── SETTINGS MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 200;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      background: #1a1225;
+      border: 1px solid var(--border-hi);
+      border-bottom: none;
+      border-radius: 28px 28px 0 0;
+      padding: 20px 22px;
+      padding-bottom: max(28px, env(safe-area-inset-bottom, 28px));
+      box-shadow: 0 -20px 80px rgba(0, 0, 0, 0.6);
+      transform: translateY(100%);
+      transition: transform 0.45s cubic-bezier(.22, 1, .36, 1);
+      max-height: 85vh;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .modal-sheet::-webkit-scrollbar {
+      display: none;
+    }
+
+    .modal-overlay.open .modal-sheet {
+      transform: translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .modal-sheet {
+        padding: 28px 32px;
+        padding-bottom: max(36px, env(safe-area-inset-bottom, 36px));
+      }
+    }
+
+    .modal-handle {
+      width: 36px;
+      height: 3px;
+      background: var(--border-hi);
+      border-radius: 99px;
+      margin: 0 auto 22px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-1);
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 600px) {
+      .modal-title {
+        font-size: 20px;
+      }
+    }
+
+    .settings-section {
+      margin-bottom: 22px;
+    }
+
+    .settings-section-label {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .settings-section-label {
+        font-size: 10px;
+      }
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 7px;
+      gap: 12px;
+    }
+
+    .setting-row-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-1);
+      flex: 1;
+    }
+
+    .setting-row-sub {
+      font-size: 10px;
+      color: var(--text-3);
+      margin-top: 2px;
+    }
+
+    @media (min-width: 600px) {
+      .setting-row {
+        padding: 14px 18px;
+      }
+
+      .setting-row-label {
+        font-size: 14px;
+      }
+
+      .setting-row-sub {
+        font-size: 11px;
+      }
+    }
+
+    /* Toggle */
+    .toggle {
+      width: 44px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 99px;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.25s;
+      flex-shrink: 0;
+    }
+
+    .toggle.on {
+      background: var(--sakura);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: white;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    .toggle.on::after {
+      transform: translateX(20px);
+    }
+
+    /* Range slider */
+    .setting-slider {
+      width: 100px;
+      -webkit-appearance: none;
+      /* Cho Safari/Chrome cũ */
+      appearance: none;
+      /* Thuộc tính tiêu chuẩn - THÊM DÒNG NÀY */
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .setting-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      background: var(--sakura);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(244, 160, 181, 0.4);
+      cursor: pointer;
+    }
+
+    @media (min-width: 600px) {
+      .setting-slider {
+        width: 130px;
+      }
+    }
+
+    /* Unit grid */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    @media (min-width: 400px) {
+      .unit-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 600px) {
+      .unit-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 9px;
+      }
+    }
+
+    .unit-btn {
+      padding: 11px 6px;
+      border-radius: var(--radius-xs);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-3);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+      line-height: 1.4;
+    }
+
+    .unit-btn .unit-emoji {
+      font-size: 14px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .unit-btn.active {
+      background: var(--sakura-dim);
+      border-color: rgba(244, 160, 181, 0.35);
+      color: var(--sakura);
+      font-weight: 700;
+    }
+
+    .unit-btn:active {
+      transform: scale(0.92);
+    }
+
+    @media (min-width: 600px) {
+      .unit-btn {
+        font-size: 11px;
+        padding: 13px 6px;
+      }
+
+      .unit-btn .unit-emoji {
+        font-size: 16px;
+      }
+    }
+
+    /* Action buttons */
+    .settings-btn-row {
+      display: flex;
+      gap: 9px;
+    }
+
+    .settings-action-btn {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(.34, 1.56, .64, 1), opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .settings-action-btn:active {
+      transform: scale(0.94);
+    }
+
+    .btn-shuffle {
+      background: var(--indigo-dim);
+      color: var(--indigo);
+      border: 1px solid rgba(123, 143, 212, 0.25);
+    }
+
+    .btn-reset {
+      background: var(--jade-dim);
+      color: var(--jade);
+      border: 1px solid rgba(110, 200, 160, 0.25);
+    }
+
+    @media (min-width: 600px) {
+      .settings-action-btn {
+        padding: 14px 18px;
+        font-size: 13px;
+      }
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(26, 18, 37, 0.92);
+      border: 1px solid var(--border-hi);
+      color: var(--text-1);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (min-width: 600px) {
+      .toast {
+        font-size: 13px;
+        padding: 10px 22px;
+        bottom: 110px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-gradient"></div>
+  <div class="bg-ink"></div>
+  <div class="petals-wrap">
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+    <div class="petal"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="app-brand">
+      <div class="brand-kanji">日</div>
+      <div class="brand-text">
+        <div class="brand-title">Học Tiếng Nhật</div>
+        <div class="brand-sub">Nihongo · にほんご</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="streak-badge" id="streakBadge">🔥 <span id="streakCount">1</span></div>
+      <div class="icon-btn" id="settingsBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Scene -->
+  <div class="scene" id="scene">
+    <!-- Writing system filter pills -->
+    <div class="ws-pills">
+      <div class="ws-pill vocab active" data-unit="0" id="pill-0">Từ vựng</div>
+      <div class="ws-pill hira" data-unit="1" id="pill-1">Hiragana</div>
+      <div class="ws-pill kata" data-unit="2" id="pill-2">Katakana</div>
+      <div class="ws-pill kanji" data-unit="3" id="pill-3">Kanji</div>
+    </div>
+
+    <div class="card-container" id="cardContainer">
+      <div class="flipcard" id="flipcard">
+        <!-- FRONT -->
+        <div class="card-face card-front">
+          <div class="jlpt-badge" id="jlptBadge">N5</div>
+          <div class="tap-hint">nhấn để lật thẻ</div>
+          <div class="jp-word" id="jpWord">ありがとう</div>
+          <div class="kana-row" id="kanaRow">ありがとう</div>
+          <div class="romaji" id="romajiText">arigatou</div>
+          <div class="word-type-badge" id="wordType">cụm từ</div>
+        </div>
+        <!-- BACK -->
+        <div class="card-face card-back">
+          <div class="meaning-label">nghĩa tiếng việt</div>
+          <div class="vn-meaning" id="vnMeaning">cảm ơn</div>
+          <div class="vn-meaning-alt" id="vnAlt">lời cảm ơn thân thiện</div>
+          <div class="examples-divider"></div>
+          <div class="examples-list" id="examplesList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls-row">
+      <div class="nav-btn" id="prevBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </div>
+      <div class="speaker-btn" id="speakerBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+      </div>
+      <div class="nav-btn" id="nextBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="swipe-hint">
+      <span>← trước</span>
+      <span>tiếp →</span>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <div class="unit-label" id="unitLabel">Bài 1</div>
+      <div class="card-counter"><strong id="currentIdx">1</strong> / <span id="totalWords">10</span></div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:10%"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div class="modal-title">Cài đặt ⚙️</div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Hiển thị</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-row-label">Câu ví dụ</div>
+            <div class="setting-row-sub">Hiển thị ví dụ khi lật thẻ</div>
+          </div>
+          <div class="toggle on" id="examplesToggle"></div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-row-label">Romaji</div>
+            <div class="setting-row-sub">Hiển thị phiên âm Latin</div>
+          </div>
+          <div class="toggle on" id="romajiToggle"></div>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-row-label">Tự lật thẻ</div>
+            <div class="setting-row-sub">Tự động lật sau 3 giây</div>
+          </div>
+          <div class="toggle" id="autoFlipToggle"></div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Âm thanh</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-row-label">Tốc độ đọc</div>
+            <div class="setting-row-sub" id="speedLabel">Bình thường (1.0×)</div>
+          </div>
+          <input type="range" class="setting-slider" id="speedSlider" min="0.5" max="1.5" step="0.1" value="1.0">
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Chọn bài học</div>
+        <div class="unit-grid" id="unitGrid"></div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Thao tác</div>
+        <div class="settings-btn-row">
+          <button class="settings-action-btn btn-shuffle" id="shuffleBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+            </svg>
+            Xáo trộn
+          </button>
+          <button class="settings-action-btn btn-reset" id="resetBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10" />
+              <path d="M3.51 15a9 9 0 1 0 .49-3.35" />
+            </svg>
+            Đặt lại
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ─── DATA ──────────────────────────────────────────────────────────────────────
+    const UNITS = [
+      {
+        id: 1, name: "Chào hỏi", emoji: "👋", jlpt: "N5",
+        words: [
+          // 1. ありがとう (Cảm ơn)
+          { jp: "ありがとう", kana: "ありがとう", romaji: "arigatou", vn: "cảm ơn", alt: "lời cảm ơn", type: "cụm từ" },
+          { jp: "ありがとうございます", kana: "ありがとうございます", romaji: "arigatou gozaimasu", vn: "Xin cảm ơn bạn (lịch sự)", type: "ví dụ" },
+          { jp: "どうもありがとう", kana: "どうもありがとう", romaji: "doumo arigatou", vn: "Cảm ơn bạn thật nhiều", type: "ví dụ" },
+          { jp: "手伝ってくれて、ありがとう", kana: "てつだってくれて、ありがとう", romaji: "tetsudatte kurete, arigatou", vn: "Cảm ơn vì đã giúp đỡ tôi", type: "ví dụ" },
+          { jp: "プレゼント、ありがとう", kana: "プレゼント、ありがとう", romaji: "purezento, arigatou", vn: "Cảm ơn vì món quà", type: "ví dụ" },
+
+          // 2. こんにちは (Xin chào)
+          { jp: "こんにちは", kana: "こんにちは", romaji: "konnichiwa", vn: "xin chào", alt: "chào buổi trưa/chiều", type: "cụm từ" },
+          { jp: "こんにちは、元気ですか？", kana: "こんにちは、げんきですか？", romaji: "konnichiwa, genki desu ka?", vn: "Xin chào, bạn có khỏe không?", type: "ví dụ" },
+          { jp: "先生、こんにちは", kana: "せんせい、こんにちは", romaji: "sensei, konnichiwa", vn: "Xin chào thầy/cô giáo", type: "ví dụ" },
+          { jp: "皆さん、こんにちは", kana: "みなさん、こんにちは", romaji: "minasan, konnichiwa", vn: "Chào mọi người", type: "ví dụ" },
+          { jp: "こんにちは、いい天気ですね", kana: "こんにちは、いいてんきですね", romaji: "konnichiwa, ii tenki desu ne", vn: "Xin chào, thời tiết đẹp nhỉ", type: "ví dụ" },
+
+          // 3. おはよう (Chào buổi sáng)
+          { jp: "おはよう", kana: "おはよう", romaji: "ohayou", vn: "chào buổi sáng", alt: "xin chào (sáng)", type: "cụm từ" },
+          { jp: "おはようございます", kana: "おはようございます", romaji: "ohayou gozaimasu", vn: "Chào buổi sáng (lịch sự)", type: "ví dụ" },
+          { jp: "おはよう！今日は寒いね", kana: "おはよう！きょうはさむいね", romaji: "ohayou! kyou wa samui ne", vn: "Chào buổi sáng! Hôm nay lạnh nhỉ", type: "ví dụ" },
+          { jp: "お父さん、おはよう", kana: "おとうさん、おはよう", romaji: "otousan, ohayou", vn: "Chào buổi sáng bố", type: "ví dụ" },
+          { jp: "おはよう、早く起きたね", kana: "おはよう、はやくおきたね", romaji: "ohayou, hayaku okita ne", vn: "Chào buổi sáng, bạn dậy sớm thế", type: "ví dụ" },
+
+          // 4. さようなら (Tạm biệt)
+          { jp: "さようなら", kana: "さようなら", romaji: "sayounara", vn: "tạm biệt", alt: "lời chia tay", type: "cụm từ" },
+          { jp: "さようなら、またね", kana: "さようなら、またね", romaji: "sayounara, mata ne", vn: "Tạm biệt, hẹn gặp lại", type: "ví dụ" },
+          { jp: "先生、さようなら", kana: "せんせい、さようなら", romaji: "sensei, sayounara", vn: "Tạm biệt thầy/cô", type: "ví dụ" },
+          { jp: "皆さん、さようなら", kana: "みなさん、さようなら", romaji: "minasan, sayounara", vn: "Tạm biệt mọi người", type: "ví dụ" },
+          { jp: "さようなら、お元気で", kana: "さようなら、おげんきで", romaji: "sayounara, o-genki de", vn: "Tạm biệt, chúc bạn mạnh khỏe", type: "ví dụ" },
+
+          // 5. すみません (Xin lỗi / Xin phép)
+          { jp: "すみません", kana: "すみません", romaji: "sumimasen", vn: "xin lỗi / xin phép", alt: "thu hút sự chú ý", type: "cụm từ" },
+          { jp: "すみません、駅はどこですか？", kana: "すみません、えきはどこですか？", romaji: "sumimasen, eki wa doko desu ka?", vn: "Xin hỏi, nhà ga ở đâu?", type: "ví dụ" },
+          { jp: "すみません、ちょっと待ってください", kana: "すみません、ちょっとまってください", romaji: "sumimasen, chotto matte kudasai", vn: "Xin lỗi, vui lòng chờ một chút", type: "ví dụ" },
+          { jp: "遅れてすみません", kana: "おくれてすみません", romaji: "okurete sumimasen", vn: "Xin lỗi vì tôi đến muộn", type: "ví dụ" },
+          { jp: "すみません、これをください", kana: "すみません、これをください", romaji: "sumimasen, kore o kudasai", vn: "Xin lỗi, cho tôi lấy cái này", type: "ví dụ" },
+
+          // 6. はい (Vâng / Có)
+          { jp: "はい", kana: "はい", romaji: "hai", vn: "vâng / có / đúng", alt: "đồng ý", type: "cảm thán" },
+          { jp: "はい、わかりました", kana: "はい、わかりました", romaji: "hai, wakarimashita", vn: "Vâng, tôi hiểu rồi", type: "ví dụ" },
+          { jp: "はい、そうです", kana: "はい、そうです", romaji: "hai, sou desu", vn: "Vâng, đúng vậy", type: "ví dụ" },
+          { jp: "はい、元気です", kana: "はい、げんきです", romaji: "hai, genki desu", vn: "Vâng, tôi khỏe", type: "ví dụ" },
+          { jp: "はい、お願いします", kana: "はい、おねがいします", romaji: "hai, onegaishimasu", vn: "Vâng, làm ơn/nhờ bạn", type: "ví dụ" },
+
+          // 7. いいえ (Không)
+          { jp: "いいえ", kana: "いいえ", romaji: "iie", vn: "không", alt: "phủ định lịch sự", type: "cảm thán" },
+          { jp: "いいえ、違います", kana: "いいえ、ちがいます", romaji: "iie, chigaimasu", vn: "Không, không phải như vậy", type: "ví dụ" },
+          { jp: "いいえ、大丈夫です", kana: "いいえ、だいじょうぶです", romaji: "iie, daijoubu desu", vn: "Không, tôi ổn", type: "ví dụ" },
+          { jp: "いいえ、まだです", kana: "いいえ、まだです", romaji: "iie, mada desu", vn: "Không, vẫn chưa", type: "ví dụ" },
+          { jp: "いいえ、結構です", kana: "いいえ、けっこうです", romaji: "iie, kekkou desu", vn: "Không, tôi đủ rồi (từ chối lịch sự)", type: "ví dụ" },
+
+          // 8. よろしくお願いします (Rất vui được gặp)
+          { jp: "よろしくお願いします", kana: "よろしくおねがいします", romaji: "yoroshiku onegaishimasu", vn: "rất vui được gặp / nhờ bạn giúp", alt: "lời chào khi giới thiệu", type: "cụm từ" },
+          { jp: "はじめまして、よろしくお願いします", kana: "はじめまして、よろしくおねがいします", romaji: "hajimemashite, yoroshiku onegaishimasu", vn: "Rất vui được gặp bạn, mong được giúp đỡ", type: "ví dụ" },
+          { jp: "これからよろしくお願いします", kana: "これからよろしくおねがいします", romaji: "korekara yoroshiku onegaishimasu", vn: "Từ nay mong bạn giúp đỡ nhiều", type: "ví dụ" },
+          { jp: "こちらこそ、よろしくお願いします", kana: "こちらこそ、よろしくおねがいします", romaji: "kochirakoso, yoroshiku onegaishimasu", vn: "Chính tôi mới là người mong được giúp đỡ", type: "ví dụ" },
+          { jp: "お仕事、よろしくお願いします", kana: "おしごと、よろしくおねがいします", romaji: "oshigoto, yoroshiku onegaishimasu", vn: "Công việc này nhờ anh giúp đỡ ạ", type: "ví dụ" },
+
+          // 9. おやすみなさい (Chúc ngủ ngon)
+          { jp: "おやすみなさい", kana: "おやすみなさい", romaji: "oyasuminasai", vn: "chúc ngủ ngon", alt: "lời chào đêm", type: "cụm từ" },
+          { jp: "おやすみなさい、良い夢を", kana: "おやすみなさい、よいゆめを", romaji: "oyasuminasai, yoi yume o", vn: "Chúc ngủ ngon, mơ đẹp nhé", type: "ví dụ" },
+          { jp: "もう遅い、おやすみなさい", kana: "もうおそい、おやすみなさい", romaji: "mou osoi, oyasuminasai", vn: "Đã muộn rồi, chúc ngủ ngon", type: "ví dụ" },
+          { jp: "おやすみ、また明日", kana: "おやすみ、またあした", romaji: "oyasumi, mata ashita", vn: "Ngủ ngon, hẹn gặp lại ngày mai", type: "ví dụ" },
+          { jp: "おやすみなさい、お疲れ様でした", kana: "おやすみなさい、おつかれさまでした", romaji: "oyasuminasai, otsukaresama deshita", vn: "Chúc ngủ ngon, bạn đã vất vả rồi", type: "ví dụ" },
+
+          // 10. はじめまして (Lần đầu gặp mặt)
+          { jp: "はじめまして", kana: "はじめまして", romaji: "hajimemashite", vn: "rất vui được gặp bạn", alt: "lần đầu gặp mặt", type: "cụm từ" },
+          { jp: "はじめまして、私は田中です", kana: "はじめまして、わたしはたなかです", romaji: "hajimemashite, watashi wa tanaka desu", vn: "Rất vui được gặp bạn, tôi là Tanaka", type: "ví dụ" },
+          { jp: "はじめまして、ベトナムから来ました", kana: "はじめまして、ベトナムからきました", romaji: "hajimemashite, betonamu kara kimashita", vn: "Rất vui được gặp bạn, tôi đến từ Việt Nam", type: "ví dụ" },
+          { jp: "はじめまして、どうぞよろしく", kana: "はじめまして、どうぞよろしく", romaji: "hajimemashite, douzo yoroshiku", vn: "Lần đầu gặp mặt, xin nhờ bạn giúp đỡ", type: "ví dụ" },
+          { jp: "はじめまして、お会いできて嬉しいです", kana: "はじめまして、おあいできてうれしいです", romaji: "hajimemashite, o-ai dekite ureshii desu", vn: "Rất vui được gặp bạn, tôi rất hạnh phúc", type: "ví dụ" },
+
+          // --- 10 TỪ MỚI THÊM VÀO ---
+
+          // 11. いただきます (Mời cơm - trước khi ăn)
+          { jp: "いただきます", kana: "いただきます", romaji: "itadakimasu", vn: "mời cơm / tôi xin nhận", alt: "trước khi ăn", type: "cụm từ" },
+          { jp: "美味しそう！いただきます", kana: "おいしそう！いただきます", romaji: "oishisou! itadakimasu", vn: "Trông ngon quá! Tôi ăn đây", type: "ví dụ" },
+          { jp: "温かいうちに、いただきます", kana: "あたたかいうちに、いただきます", romaji: "atatakai uchi ni, itadakimasu", vn: "Trong lúc còn nóng, tôi xin phép ăn ạ", type: "ví dụ" },
+          { jp: "感謝して、いただきます", kana: "かんしゃして、いただきます", romaji: "kansha shite, itadakimasu", vn: "Với lòng biết ơn, tôi xin phép ăn", type: "ví dụ" },
+          { jp: "それでは、いただきます", kana: "それでは、いただきます", romaji: "soredewa, itadakimasu", vn: "Vậy thì, tôi xin phép ăn", type: "ví dụ" },
+
+          // 12. ごちそうさまでした (Cảm ơn vì bữa ăn - sau khi ăn)
+          { jp: "ごちそうさまでした", kana: "ごちそうさまでした", romaji: "gochisousama deshita", vn: "cảm ơn vì bữa ăn", alt: "sau khi ăn", type: "cụm từ" },
+          { jp: "あぁ、美味しかった。ごちそうさまでした", kana: "あぁ、おいしかった。ごちそうさまでした", romaji: "aa, oishikatta. gochisousama deshita", vn: "Chà, ngon quá. Cảm ơn vì bữa ăn", type: "ví dụ" },
+          { jp: "お腹いっぱいです。ごちそうさまでした", kana: "おなかいっぱいです。ごちそうさまでした", romaji: "onaka ippai desu. gochisousama deshita", vn: "Tôi no rồi. Cảm ơn vì bữa ăn", type: "ví dụ" },
+          { jp: "心のこもった料理、ごちそうさまでした", kana: "こころのこもったりょうり、ごちそうさまでした", romaji: "kokoro no komotta ryouri, gochisousama deshita", vn: "Cảm ơn vì bữa ăn đầy tâm huyết", type: "ví dụ" },
+          { jp: "今日はごちそうさまでした", kana: "きょうはごちそうさまでした", romaji: "kyou wa gochisousama deshita", vn: "Cảm ơn vì bữa đãi ngày hôm nay", type: "ví dụ" },
+
+          // 13. いってきます (Tôi đi đây - khi rời nhà)
+          { jp: "いってきます", kana: "いってきます", romaji: "ittekimasu", vn: "tôi đi đây", alt: "khi rời nhà", type: "cụm từ" },
+          { jp: "学校へ、いってきます", kana: "がっこうへ、いってきます", romaji: "gakkou e, ittekimasu", vn: "Con đi học đây", type: "ví dụ" },
+          { jp: "仕事に、いってきます", kana: "しごとに、いってきます", romaji: "shigoto ni, ittekimasu", vn: "Tôi đi làm đây", type: "ví dụ" },
+          { jp: "ちょっと買い物に、いってきます", kana: "ちょっとかいものに、いってきます", romaji: "chotto kaimono ni, ittekimasu", vn: "Tôi đi mua đồ một chút rồi về", type: "ví dụ" },
+          { jp: "急いで、いってきます", kana: "いそいで、いってきます", romaji: "isoide, ittekimasu", vn: "Tôi đang vội, đi đây", type: "ví dụ" },
+
+          // 14. いってらっしゃい (Đi nhé / Thượng lộ bình an)
+          { jp: "いってらっしゃい", kana: "いってらっしゃい", romaji: "itterasshai", vn: "đi nhé / anh đi nhé", alt: "chào người rời nhà", type: "cụm từ" },
+          { jp: "気をつけて、いってらっしゃい", kana: "きをつけて、いってらっしゃい", romaji: "ki o tsukete, itterasshai", vn: "Đi cẩn thận nhé", type: "ví dụ" },
+          { jp: "お仕事、いってらっしゃい", kana: "おしごと、いってらっしゃい", romaji: "oshigoto, itterasshai", vn: "Anh đi làm nhé", type: "ví dụ" },
+          { jp: "頑張って、いってらっしゃい", kana: "がんばって、いってらっしゃい", romaji: "ganbatte, itterasshai", vn: "Cố gắng lên nhé, đi đi", type: "ví dụ" },
+          { jp: "外は暑いよ、いってらっしゃい", kana: "そとはあついよ、いってらっしゃい", romaji: "soto wa atsui yo, itterasshai", vn: "Ngoài trời nóng lắm đấy, đi nhé", type: "ví dụ" },
+
+          // 15. ただいま (Tôi đã về rồi)
+          { jp: "ただいま", kana: "ただいま", romaji: "tadaima", vn: "tôi đã về rồi", alt: "khi về đến nhà", type: "cụm từ" },
+          { jp: "ただいま、お母さん", kana: "ただいま、おかあさん", romaji: "tadaima, okaasan", vn: "Con về rồi đây mẹ ơi", type: "ví dụ" },
+          { jp: "ただいま。あぁ、疲れた", kana: "ただいま。あぁ、つかれた", romaji: "tadaima. aa, tsukureta", vn: "Tôi về rồi. Chà, mệt quá", type: "ví dụ" },
+          { jp: "遅くなったけど、ただいま", kana: "おそくなったけど、ただいま", romaji: "osoku natta kedo, tadaima", vn: "Tuy hơi muộn nhưng tôi về rồi đây", type: "ví dụ" },
+          { jp: "ただいま。誰もいないの？", kana: "ただいま。だれもいないの？", romaji: "tadaima. dare mo inai no?", vn: "Tôi về rồi. Không có ai ở nhà à?", type: "ví dụ" },
+
+          // 16. おかえりなさい (Mừng bạn đã về)
+          { jp: "おかえりなさい", kana: "おかえりなさい", romaji: "okaerinasai", vn: "mừng bạn đã về", alt: "chào người về nhà", type: "cụm từ" },
+          { jp: "おかえりなさい、ご飯できてるよ", kana: "おかえりなさい、ごはんできてるよ", romaji: "okaerinasai, gohan dekiteru yo", vn: "Mừng anh đã về, cơm chín rồi đây", type: "ví dụ" },
+          { jp: "お疲れ様、おかえりなさい", kana: "おつかれさま、おかえりなさい", romaji: "otsukaresama, okaerinasai", vn: "Bạn vất vả rồi, mừng bạn đã về", type: "ví dụ" },
+          { jp: "おかえり！早かったね", kana: "おかえり！はやかったね", romaji: "okaeri! hayakatta ne", vn: "Về rồi à! Sớm thế nhỉ", type: "ví dụ" },
+          { jp: "おかえりなさい、お風呂にする？", kana: "おかえりなさい、おふろにする？", romaji: "okaerinasai, ofuro ni suru?", vn: "Mừng anh đã về, anh muốn đi tắm không?", type: "ví dụ" },
+
+          // 17. お疲れ様です (Bạn đã vất vả rồi)
+          { jp: "お疲れ様です", kana: "おつかれさまです", romaji: "otsukaresama desu", vn: "bạn đã vất vả rồi", alt: "chào đồng nghiệp", type: "cụm từ" },
+          { jp: "今日の仕事は終わり。お疲れ様でした", kana: "きょうのしごとはおわり。おつかれさまでした", romaji: "kyou no shigoto wa owari. otsukaresama deshita", vn: "Công việc hôm nay xong rồi. Bạn đã vất vả rồi", type: "ví dụ" },
+          { jp: "お疲れ様！また明日ね", kana: "おつかれさま！またあしたね", romaji: "otsukaresama! mata ashita ne", vn: "Vất vả rồi! Hẹn gặp lại ngày mai", type: "ví dụ" },
+          { jp: "先生、お疲れ様でした", kana: "せんせい、おつかれさまでした", romaji: "sensei, otsukaresama deshita", vn: "Em chào thầy, thầy vất vả rồi ạ", type: "ví dụ" },
+          { jp: "皆さん、本当にお疲れ様でした", kana: "みなさん、ほんとうにおつかれさまでした", romaji: "minasan, hontou ni otsukaresama deshita", vn: "Mọi người đã thật sự vất vả rồi", type: "ví dụ" },
+
+          // 18. お元気ですか (Bạn có khỏe không?)
+          { jp: "お元気ですか", kana: "おげんきですか", romaji: "o-genki desu ka", vn: "bạn có khỏe không?", alt: "hỏi thăm sức khỏe", type: "cụm từ" },
+          { jp: "久しぶりですね、お元気ですか？", kana: "ひさしぶりですね、おげんきですか？", romaji: "hisashiburi desu ne, o-genki desu ka?", vn: "Lâu rồi không gặp, bạn có khỏe không?", type: "ví dụ" },
+          { jp: "ご家族の皆さんは、お元気ですか？", kana: "ごかぞくのみなさんは、おげんきですか？", romaji: "go-kazoku no minasan wa, o-genki desu ka?", vn: "Mọi người trong gia đình bạn có khỏe không?", type: "ví dụ" },
+          { jp: "はい、おかげさまで元気です", kana: "はい、おかげさまでげんきです", romaji: "hai, okagesama de genki desu", vn: "Vâng, nhờ trời tôi vẫn khỏe", type: "ví dụ" },
+          { jp: "最近はどうですか、お元気ですか？", kana: "さいきんはどうですか、おげんきですか？", romaji: "saikin wa dou desu ka, o-genki desu ka?", vn: "Dạo này thế nào, bạn vẫn khỏe chứ?", type: "ví dụ" },
+
+          // 19. おめでとうございます (Chúc mừng)
+          { jp: "おめでとうございます", kana: "おめでとうございます", romaji: "omedetou gozaimasu", vn: "chúc mừng", alt: "lời chúc", type: "cụm từ" },
+          { jp: "お誕生日、おめでとうございます！", kana: "おたんじょうび、おめでとうございます！", romaji: "o-tanjoubi, omedetou gozaimasu!", vn: "Chúc mừng sinh nhật bạn!", type: "ví dụ" },
+          { jp: "明けましておめでとうございます", kana: "あけましておめでとうございます", romaji: "akemashite omedetou gozaimasu", vn: "Chúc mừng năm mới", type: "ví dụ" },
+          { jp: "結婚おめでとう！", kana: "けっこんおめでとう！", romaji: "kekkon omedetou!", vn: "Chúc mừng đám cưới nhé!", type: "ví dụ" },
+          { jp: "合格、本当におめでとうございます", kana: "ごうかく、ほんとうにおめでとうございます", romaji: "goukaku, hontou ni omedetou gozaimasu", vn: "Thật sự chúc mừng bạn đã thi đỗ", type: "ví dụ" },
+
+          // 20. どういたしまして (Không có chi)
+          { jp: "どういたしまして", kana: "どういたしまして", romaji: "douitashimashite", vn: "không có chi", alt: "đáp lại lời cảm ơn", type: "cụm từ" },
+          { jp: "いいえ、どういたしまして", kana: "いいえ、どういたしまして", romaji: "iie, douitashimashite", vn: "Không có gì, không có chi đâu", type: "ví dụ" },
+          { jp: "どういたしまして。またいつでもどうぞ", kana: "どういたしまして。またいつでもどうぞ", romaji: "douitashimashite. mata itsu demo douzo", vn: "Không có gì. Lần tới cần cứ bảo tôi nhé", type: "ví dụ" },
+          { jp: "いいえ、こちらこそ。どういたしまして", kana: "いいえ、こちらこそ。どういたしまして", romaji: "iie, kochirakoso. douitashimashite", vn: "Không, chính tôi mới cần cảm ơn. Không có chi", type: "ví dụ" },
+          { jp: "お役に立てて良かったです。どういたしまして", kana: "おやくにたててよかったです。どういたしまして", romaji: "o-yaku ni tatete yokatta desu. douitashimashite", vn: "Giúp được bạn là tôi vui rồi. Không có chi", type: "ví dụ" }
+        ]
+      },
+      {
+        id: 2, name: "Hiragana", emoji: "あ", jlpt: "N5",
+        words: [
+          // 1. あ (a)
+          { jp: "あ", kana: "あ", romaji: "a", vn: "âm 'a'", alt: "nguyên âm", type: "hiragana" },
+          { jp: "あいうえお", kana: "あいうえお", romaji: "aiueo", vn: "Năm nguyên âm cơ bản", type: "ví dụ" },
+          { jp: "あか（赤）", kana: "あか", romaji: "aka", vn: "Màu đỏ", type: "ví dụ" },
+          { jp: "あめ（雨）", kana: "あめ", romaji: "ame", vn: "Cơn mưa", type: "ví dụ" },
+          { jp: "あさ（朝）", kana: "あさ", romaji: "asa", vn: "Buổi sáng", type: "ví dụ" },
+
+          // 2. い (i)
+          { jp: "い", kana: "い", romaji: "i", vn: "âm 'i'", alt: "nguyên âm", type: "hiragana" },
+          { jp: "いぬ（犬）", kana: "いぬ", romaji: "inu", vn: "Con chó", type: "ví dụ" },
+          { jp: "いえ（家）", kana: "いえ", romaji: "ie", vn: "Ngôi nhà", type: "ví dụ" },
+          { jp: "いち（一）", kana: "いち", romaji: "ichi", vn: "Số một", type: "ví dụ" },
+          { jp: "いいえ", kana: "いいえ", romaji: "iie", vn: "Không", type: "ví dụ" },
+
+          // 3. う (u)
+          { jp: "う", kana: "う", romaji: "u", vn: "âm 'u'", alt: "nguyên âm", type: "hiragana" },
+          { jp: "うみ（海）", kana: "うみ", romaji: "umi", vn: "Biển", type: "ví dụ" },
+          { jp: "うた（歌）", kana: "うた", romaji: "uta", vn: "Bài hát", type: "ví dụ" },
+          { jp: "うさぎ", kana: "うさぎ", romaji: "usagi", vn: "Con thỏ", type: "ví dụ" },
+          { jp: "うえ（上）", kana: "うえ", romaji: "ue", vn: "Phía trên", type: "ví dụ" },
+
+          // 4. え (e)
+          { jp: "え", kana: "え", romaji: "e", vn: "âm 'e'", alt: "nguyên âm", type: "hiragana" },
+          { jp: "えき（駅）", kana: "えき", romaji: "eki", vn: "Nhà ga", type: "ví dụ" },
+          { jp: "えん（円）", kana: "えん", romaji: "en", vn: "Đồng Yên", type: "ví dụ" },
+          { jp: "えんぴつ", kana: "えんぴつ", romaji: "enpitsu", vn: "Bút chì", type: "ví dụ" },
+          { jp: "え（絵）", kana: "え", romaji: "e", vn: "Bức tranh", type: "ví dụ" },
+
+          // 5. お (o)
+          { jp: "お", kana: "お", romaji: "o", vn: "âm 'o'", alt: "nguyên âm", type: "hiragana" },
+          { jp: "おかあさん", kana: "おかあさん", romaji: "okaasan", vn: "Mẹ", type: "ví dụ" },
+          { jp: "おとこ（男）", kana: "おとこ", romaji: "otoko", vn: "Đàn ông", type: "ví dụ" },
+          { jp: "おいしい", kana: "おいしい", romaji: "oishii", vn: "Ngon", type: "ví dụ" },
+          { jp: "おちゃ", kana: "おちゃ", romaji: "ocha", vn: "Trà", type: "ví dụ" },
+
+          // 6. か (ka)
+          { jp: "か", kana: "か", romaji: "ka", vn: "âm 'ka'", alt: "hàng ka", type: "hiragana" },
+          { jp: "かわ（川）", kana: "かわ", romaji: "kawa", vn: "Dòng sông", type: "ví dụ" },
+          { jp: "かさ（傘）", kana: "かさ", romaji: "kasa", vn: "Cái ô", type: "ví dụ" },
+          { jp: "かお（顔）", kana: "かお", romaji: "kao", vn: "Khuôn mặt", type: "ví dụ" },
+          { jp: "かばん", kana: "かばん", romaji: "kaban", vn: "Cặp sách", type: "ví dụ" },
+
+          // 7. き (ki)
+          { jp: "き", kana: "き", romaji: "ki", vn: "âm 'ki'", alt: "hàng ka", type: "hiragana" },
+          { jp: "き（木）", kana: "き", romaji: "ki", vn: "Cái cây", type: "ví dụ" },
+          { jp: "きく（聞く）", kana: "きく", romaji: "kiku", vn: "Nghe", type: "ví dụ" },
+          { jp: "きのう", kana: "きのう", romaji: "kinou", vn: "Hôm qua", type: "ví dụ" },
+          { jp: "きっぷ（切符）", kana: "きっぷ", romaji: "kippu", vn: "Vé", type: "ví dụ" },
+
+          // 8. く (ku)
+          { jp: "く", kana: "く", romaji: "ku", vn: "âm 'ku'", alt: "hàng ka", type: "hiragana" },
+          { jp: "くち（口）", kana: "くち", romaji: "kuchi", vn: "Miệng", type: "ví dụ" },
+          { jp: "くるま（車）", kana: "くるま", romaji: "kuruma", vn: "Xe hơi", type: "ví dụ" },
+          { jp: "くもり（曇り）", kana: "くもり", romaji: "kumori", vn: "Trời mây", type: "ví dụ" },
+          { jp: "くつ（靴）", kana: "くつ", romaji: "kutsu", vn: "Giày", type: "ví dụ" },
+
+          // 9. け (ke)
+          { jp: "け", kana: "け", romaji: "ke", vn: "âm 'ke'", alt: "hàng ka", type: "hiragana" },
+          { jp: "けいたい（携帯）", kana: "けいたい", romaji: "keitai", vn: "Điện thoại di động", type: "ví dụ" },
+          { jp: "けしごむ", kana: "けしごむ", romaji: "keshigomu", vn: "Cục tẩy", type: "ví dụ" },
+          { jp: "けっこん", kana: "けっこん", romaji: "kekkon", vn: "Kết hôn", type: "ví dụ" },
+          { jp: "けさ（今朝）", kana: "けさ", romaji: "kesa", vn: "Sáng nay", type: "ví dụ" },
+
+          // 10. こ (ko)
+          { jp: "こ", kana: "こ", romaji: "ko", vn: "âm 'ko'", alt: "hàng ka", type: "hiragana" },
+          { jp: "こども（子供）", kana: "こども", romaji: "kodomo", vn: "Trẻ em", type: "ví dụ" },
+          { jp: "ごはん", kana: "ごはん", romaji: "gohan", vn: "Cơm", type: "ví dụ" },
+          { jp: "ここ", kana: "ここ", romaji: "koko", vn: "Ở đây", type: "ví dụ" },
+          { jp: "こころ（心）", kana: "こころ", romaji: "kokoro", vn: "Trái tim", type: "ví dụ" },
+
+          // 11. さ (sa)
+          { jp: "さ", kana: "さ", romaji: "sa", vn: "âm 'sa'", alt: "hàng sa", type: "hiragana" },
+          { jp: "さかな（魚）", kana: "さかな", romaji: "sakana", vn: "Con cá", type: "ví dụ" },
+          { jp: "さくら（桜）", kana: "さくら", romaji: "sakura", vn: "Hoa anh đào", type: "ví dụ" },
+          { jp: "さいふ（財布）", kana: "さいふ", romaji: "saifu", vn: "Cái ví", type: "ví dụ" },
+          { jp: "さむい（寒い）", kana: "さむい", romaji: "samui", vn: "Lạnh", type: "ví dụ" },
+
+          // 12. し (shi)
+          { jp: "し", kana: "し", romaji: "shi", vn: "âm 'shi'", alt: "hàng sa", type: "hiragana" },
+          { jp: "しお（塩）", kana: "しお", romaji: "shio", vn: "Muối", type: "ví dụ" },
+          { jp: "しんぶん（新聞）", kana: "しんぶん", romaji: "shinbun", vn: "Tờ báo", type: "ví dụ" },
+          { jp: "しごと（仕事）", kana: "しごと", romaji: "shigoto", vn: "Công việc", type: "ví dụ" },
+          { jp: "した（下）", kana: "した", romaji: "shita", vn: "Phía dưới", type: "ví dụ" },
+
+          // 13. た (ta)
+          { jp: "た", kana: "た", romaji: "ta", vn: "âm 'ta'", alt: "hàng ta", type: "hiragana" },
+          { jp: "たべる（食べる）", kana: "たべる", romaji: "taberu", vn: "Ăn", type: "ví dụ" },
+          { jp: "たまご（卵）", kana: "たまご", romaji: "tamago", vn: "Quả trứng", type: "ví dụ" },
+          { jp: "たかい（高い）", kana: "たかい", romaji: "takai", vn: "Cao / Đắt", type: "ví dụ" },
+          { jp: "たくさん", kana: "たくさん", romaji: "takusan", vn: "Nhiều", type: "ví dụ" },
+
+          // 14. ち (chi)
+          { jp: "ち", kana: "ち", romaji: "chi", vn: "âm 'chi'", alt: "hàng ta", type: "hiragana" },
+          { jp: "ちいさい（小さい）", kana: "ちいさい", romaji: "chiisai", vn: "Nhỏ", type: "ví dụ" },
+          { jp: "ちかい（近い）", kana: "ちかい", romaji: "chikai", vn: "Gần", type: "ví dụ" },
+          { jp: "ちず（地図）", kana: "ちず", romaji: "chizu", vn: "Bản đồ", type: "ví dụ" },
+          { jp: "ちち（父）", kana: "ちち", romaji: "chichi", vn: "Bố (mình)", type: "ví dụ" },
+
+          // 15. な (na)
+          { jp: "な", kana: "な", romaji: "na", vn: "âm 'na'", alt: "hàng na", type: "hiragana" },
+          { jp: "なまえ（名前）", kana: "なまえ", romaji: "namae", vn: "Tên", type: "ví dụ" },
+          { jp: "なに（何）", kana: "なに", romaji: "nani", vn: "Cái gì", type: "ví dụ" },
+          { jp: "なつ（夏）", kana: "なつ", romaji: "natsu", vn: "Mùa hè", type: "ví dụ" },
+          { jp: "ながい（長い）", kana: "ながい", romaji: "nagai", vn: "Dài", type: "ví dụ" },
+
+          // 16. に (ni)
+          { jp: "に", kana: "に", romaji: "ni", vn: "âm 'ni'", alt: "hàng na", type: "hiragana" },
+          { jp: "にほん（日本）", kana: "にほん", romaji: "nihon", vn: "Nhật Bản", type: "ví dụ" },
+          { jp: "にく（肉）", kana: "にく", romaji: "niku", vn: "Thịt", type: "ví dụ" },
+          { jp: "にちようび", kana: "にちようび", romaji: "nichiyoubi", vn: "Chủ nhật", type: "ví dụ" },
+          { jp: "に（二）", kana: "に", romaji: "ni", vn: "Số hai", type: "ví dụ" },
+
+          // 17. は (ha)
+          { jp: "は", kana: "は", romaji: "ha", vn: "âm 'ha'", alt: "hàng ha", type: "hiragana" },
+          { jp: "はな（花）", kana: "はな", romaji: "hana", vn: "Bông hoa", type: "ví dụ" },
+          { jp: "はし（箸）", kana: "はし", romaji: "hashi", vn: "Đôi đũa", type: "ví dụ" },
+          { jp: "はる（春）", kana: "はる", romaji: "haru", vn: "Mùa xuân", type: "ví dụ" },
+          { jp: "はい", kana: "はい", romaji: "hai", vn: "Vâng", type: "ví dụ" },
+
+          // 18. ま (ma)
+          { jp: "ま", kana: "ま", romaji: "ma", vn: "âm 'ma'", alt: "hàng ma", type: "hiragana" },
+          { jp: "まち（町）", kana: "まち", romaji: "machi", vn: "Thành phố / Thị trấn", type: "ví dụ" },
+          { jp: "まど（窓）", kana: "まど", romaji: "mado", vn: "Cửa sổ", type: "ví dụ" },
+          { jp: "まいにち（毎日）", kana: "まいにち", romaji: "mainichi", vn: "Mỗi ngày", type: "ví dụ" },
+          { jp: "まるい（丸い）", kana: "まるい", romaji: "marui", vn: "Tròn", type: "ví dụ" },
+
+          // 19. め (me)
+          { jp: "め", kana: "め", romaji: "me", vn: "âm 'me'", alt: "hàng ma", type: "hiragana" },
+          { jp: "め（目）", kana: "め", romaji: "me", vn: "Mắt", type: "ví dụ" },
+          { jp: "めがね", kana: "めがね", romaji: "megane", vn: "Mắt kính", type: "ví dụ" },
+          { jp: "あめ（飴）", kana: "あめ", romaji: "ame", vn: "Kẹo", type: "ví dụ" },
+          { jp: "めでたい", kana: "めでたい", romaji: "medetai", vn: "Đáng mừng / Vui mừng", type: "ví dụ" },
+
+          // 20. ん (n)
+          { jp: "ん", kana: "ん", romaji: "n", vn: "âm 'n'", alt: "phụ âm cuối", type: "hiragana" },
+          { jp: "にほん（日本）", kana: "にほん", romaji: "nihon", vn: "Nhật Bản", type: "ví dụ" },
+          { jp: "でんしゃ（電車）", kana: "でんしゃ", romaji: "densha", vn: "Tàu điện", type: "ví dụ" },
+          { jp: "かんたん（簡単）", kana: "かんたん", romaji: "kantan", vn: "Đơn giản", type: "ví dụ" },
+          { jp: "みかん", kana: "みかん", romaji: "mikan", vn: "Quả quýt", type: "ví dụ" }
+        ]
+      },
+      {
+        id: 3, name: "Katakana", emoji: "ア", jlpt: "N5",
+        words: [
+          // 1. ア (a)
+          { jp: "ア", kana: "ア", romaji: "a", vn: "âm 'a' (katakana)", alt: "ngoại lai", type: "katakana" },
+          { jp: "アメリカ", kana: "アメリカ", romaji: "amerika", vn: "Nước Mỹ (America)", type: "ví dụ" },
+          { jp: "アイスクリーム", kana: "アイスクリーム", romaji: "aisukuriimu", vn: "Kem (Ice cream)", type: "ví dụ" },
+          { jp: "アフリカ", kana: "アフリカ", romaji: "afurika", vn: "Châu Phi", type: "ví dụ" },
+          { jp: "アジア", kana: "アジア", romaji: "ajia", vn: "Châu Á", type: "ví dụ" },
+
+          // 2. イ (i)
+          { jp: "イ", kana: "イ", romaji: "i", vn: "âm 'i' (katakana)", alt: "ngoại lai", type: "katakana" },
+          { jp: "イタリア", kana: "イタリア", romaji: "itaria", vn: "Nước Ý (Italy)", type: "ví dụ" },
+          { jp: "イヤホン", kana: "イヤホン", romaji: "iyahon", vn: "Tai nghe (Earphone)", type: "ví dụ" },
+          { jp: "イギリス", kana: "イギリス", romaji: "igirisu", vn: "Nước Anh", type: "ví dụ" },
+          { jp: "インク", kana: "インク", romaji: "inku", vn: "Mực", type: "ví dụ" },
+
+          // 3. ウ (u)
+          { jp: "ウ", kana: "ウ", romaji: "u", vn: "âm 'u' (katakana)", alt: "ngoại lai", type: "katakana" },
+          { jp: "ウイルス", kana: "ウイルス", romaji: "uirusu", vn: "Virus", type: "ví dụ" },
+          { jp: "ウクレレ", kana: "ウクレレ", romaji: "ukurere", vn: "Đàn ukulele", type: "ví dụ" },
+          { jp: "ウエーター", kana: "ウエーター", romaji: "ueetaa", vn: "Người bồi bàn", type: "ví dụ" },
+          { jp: "ウイスキー", kana: "ウイスキー", romaji: "uisukii", vn: "Rượu Whisky", type: "ví dụ" },
+
+          // 4. コーヒー (Cà phê)
+          { jp: "コーヒー", kana: "コーヒー", romaji: "koohii", vn: "cà phê", alt: "coffee", type: "katakana" },
+          { jp: "コーヒーを飲みますか？", kana: "コーヒーをのみますか？", romaji: "koohii o nomimasu ka?", vn: "Bạn có uống cà phê không?", type: "ví dụ" },
+          { jp: "アイスコーヒー", kana: "アイスコーヒー", romaji: "aisukoohii", vn: "Cà phê đá", type: "ví dụ" },
+          { jp: "コーヒーショップ", kana: "コーヒーショップ", romaji: "koohiishoppu", vn: "Tiệm cà phê", type: "ví dụ" },
+          { jp: "ブラックコーヒー", kana: "ブラックコーヒー", romaji: "burakkukoohii", vn: "Cà phê đen", type: "ví dụ" },
+
+          // 5. テレビ (Tivi)
+          { jp: "テレビ", kana: "テレビ", romaji: "terebi", vn: "ti vi", alt: "television", type: "katakana" },
+          { jp: "テレビを見る", kana: "テレビをみる", romaji: "terebi o miru", vn: "Xem ti vi", type: "ví dụ" },
+          { jp: "テレビゲーム", kana: "テレビゲーム", romaji: "terebigeemu", vn: "Trò chơi điện tử", type: "ví dụ" },
+          { jp: "ニュースをテレビで見る", kana: "ニュースをテレビでみる", romaji: "nyuusu o terebi de miru", vn: "Xem tin tức trên tivi", type: "ví dụ" },
+          { jp: "テレビ番組", kana: "テレビばんぐみ", romaji: "terebibangumi", vn: "Chương trình tivi", type: "ví dụ" },
+
+          // 6. スマホ (Smartphone)
+          { jp: "スマホ", kana: "スマホ", romaji: "sumaho", vn: "điện thoại thông minh", alt: "smartphone", type: "katakana" },
+          { jp: "スマホで写真を撮る", kana: "スマホでしゃしんをとる", romaji: "sumaho de shashin o toru", vn: "Chụp ảnh bằng điện thoại", type: "ví dụ" },
+          { jp: "スマホゲーム", kana: "スマホゲーム", romaji: "sumahogeemu", vn: "Game điện thoại", type: "ví dụ" },
+          { jp: "スマホを充電する", kana: "スマホをじゅうでんする", romaji: "sumaho o juuden suru", vn: "Sạc điện thoại", type: "ví dụ" },
+          { jp: "スマホを落とした", kana: "スマホをおとした", romaji: "sumaho o otoshita", vn: "Làm rơi điện thoại", type: "ví dụ" },
+
+          // 7. レストラン (Nhà hàng)
+          { jp: "レストラン", kana: "レストラン", romaji: "resutoran", vn: "nhà hàng", alt: "restaurant", type: "katakana" },
+          { jp: "レストランに行きましょう", kana: "レストランにいきましょう", romaji: "resutoran ni ikimashou", vn: "Hãy đến nhà hàng nhé", type: "ví dụ" },
+          { jp: "イタリアンレストラン", kana: "イタリアンレストラン", romaji: "itarianresutoran", vn: "Nhà hàng Ý", type: "ví dụ" },
+          { jp: "高級レストラン", kana: "こうきゅうレストラン", romaji: "koukyuuresutoran", vn: "Nhà hàng cao cấp", type: "ví dụ" },
+          { jp: "レストランを予約する", kana: "レストランをよやくする", romaji: "resutoran o yoyaku suru", vn: "Đặt chỗ ở nhà hàng", type: "ví dụ" },
+
+          // 8. パン (Bánh mì)
+          { jp: "パン", kana: "パン", romaji: "pan", vn: "bánh mì", alt: "pão (Portuguese)", type: "katakana" },
+          { jp: "パンを食べる", kana: "パンをたべる", romaji: "pan o taberu", vn: "Ăn bánh mì", type: "ví dụ" },
+          { jp: "クリームパン", kana: "クリームパン", romaji: "kuriimupan", vn: "Bánh mì kem", type: "ví dụ" },
+          { jp: "パン屋でパンを買う", kana: "パンやでパンをかう", romaji: "panya de pan o kau", vn: "Mua bánh mì ở tiệm bánh", type: "ví dụ" },
+          { jp: "朝食はパンです", kana: "ちょうしょくはパンです", romaji: "choushoku wa pan desu", vn: "Bữa sáng là bánh mì", type: "ví dụ" },
+
+          // 9. ケーキ (Bánh kem)
+          { jp: "ケーキ", kana: "ケーキ", romaji: "keeki", vn: "bánh kem", alt: "cake", type: "katakana" },
+          { jp: "ケーキを食べたい", kana: "ケーキをたべたい", romaji: "keeki o tabetai", vn: "Tôi muốn ăn bánh kem", type: "ví dụ" },
+          { jp: "チョコレートケーキ", kana: "チョコレートケーキ", romaji: "chokoreetokeeki", vn: "Bánh kem sô-cô-la", type: "ví dụ" },
+          { jp: "誕生日ケーキ", kana: "たんじょうびケーキ", romaji: "tanjoubikeeki", vn: "Bánh sinh nhật", type: "ví dụ" },
+          { jp: "ケーキを作る", kana: "ケーキをつくる", romaji: "keeki o tsukuru", vn: "Làm bánh kem", type: "ví dụ" },
+
+          // 10. タクシー (Taxi)
+          { jp: "タクシー", kana: "タクシー", romaji: "takushii", vn: "taxi", alt: "taxi", type: "katakana" },
+          { jp: "タクシーを呼ぶ", kana: "タクシーをよぶ", romaji: "takushii o yobu", vn: "Gọi taxi", type: "ví dụ" },
+          { jp: "タクシーに乗る", kana: "タクシーにのる", romaji: "takushii ni noru", vn: "Lên xe taxi", type: "ví dụ" },
+          { jp: "タクシー乗り場", kana: "タクシーのりば", romaji: "takushiinoriba", vn: "Điểm đón taxi", type: "ví dụ" },
+          { jp: "タクシーで行きましょう", kana: "タクシーでいきましょう", romaji: "takushii de ikimashou", vn: "Hãy đi bằng taxi đi", type: "ví dụ" },
+
+          // --- 10 TỪ MỚI THÊM VÀO ---
+
+          // 11. ノート (Vở ghi)
+          { jp: "ノート", kana: "ノート", romaji: "nooto", vn: "vở ghi / sổ tay", alt: "note", type: "katakana" },
+          { jp: "ノートに書く", kana: "ノートにかく", romaji: "nooto ni kaku", vn: "Viết vào vở", type: "ví dụ" },
+          { jp: "新しいノート", kana: "あたらしいノート", romaji: "atarashii nooto", vn: "Cuốn vở mới", type: "ví dụ" },
+          { jp: "ノートを貸してください", kana: "ノートをかしてください", romaji: "nooto o kashite kudasai", vn: "Cho tôi mượn cuốn vở", type: "ví dụ" },
+          { jp: "ノートパソコン", kana: "ノートパソコン", romaji: "nootopasokon", vn: "Máy tính xách tay (Laptop)", type: "ví dụ" },
+
+          // 12. カメラ (Máy ảnh)
+          { jp: "カメラ", kana: "カメラ", romaji: "kamera", vn: "máy ảnh", alt: "camera", type: "katakana" },
+          { jp: "カメラで写真を撮る", kana: "カメラでしゃしんをとる", romaji: "kamera de shashin o toru", vn: "Chụp ảnh bằng máy ảnh", type: "ví dụ" },
+          { jp: "デジタルカメラ", kana: "デジタルカメラ", romaji: "dejitarukamera", vn: "Máy ảnh kỹ thuật số", type: "ví dụ" },
+          { jp: "いいカメラですね", kana: "いいカメラですね", romaji: "ii kamera desu ne", vn: "Máy ảnh xịn quá nhỉ", type: "ví dụ" },
+          { jp: "カメラを修理する", kana: "カメラをしゅうりする", romaji: "kamera o shuuri suru", vn: "Sửa máy ảnh", type: "ví dụ" },
+
+          // 13. ビール (Bia)
+          { jp: "ビール", kana: "ビール", romaji: "biiru", vn: "bia", alt: "beer", type: "katakana" },
+          { jp: "ビールを飲みます", kana: "ビールをのみます", romaji: "biiru o nomimasu", vn: "Tôi uống bia", type: "ví dụ" },
+          { jp: "冷たいビール", kana: "つめたいビール", romaji: "tsumetai biiru", vn: "Bia lạnh", type: "ví dụ" },
+          { jp: "ビールをもう一杯ください", kana: "ビールをもういっぱいください", romaji: "biiru o mou ippai kudasai", vn: "Cho tôi một ly bia nữa", type: "ví dụ" },
+          { jp: "生ビール", kana: "なまビール", romaji: "namabiiru", vn: "Bia tươi", type: "ví dụ" },
+
+          // 14. トイレ (Nhà vệ sinh)
+          { jp: "トイレ", kana: "トイレ", romaji: "toire", vn: "nhà vệ sinh", alt: "toilet", type: "katakana" },
+          { jp: "トイレはどこですか？", kana: "トイレはどこですか？", romaji: "toire wa doko desu ka?", vn: "Nhà vệ sinh ở đâu?", type: "ví dụ" },
+          { jp: "トイレに行きたい", kana: "トイレにいきたい", romaji: "toire ni ikitai", vn: "Tôi muốn đi vệ sinh", type: "ví dụ" },
+          { jp: "トイレを掃除する", kana: "トイレをそうじする", romaji: "toire o souji suru", vn: "Dọn dẹp nhà vệ sinh", type: "ví dụ" },
+          { jp: "公衆トイレ", kana: "こうしゅうトイレ", romaji: "koushuutoire", vn: "Nhà vệ sinh công cộng", type: "ví dụ" },
+
+          // 15. バス (Xe buýt)
+          { jp: "バス", kana: "バス", romaji: "basu", vn: "xe buýt", alt: "bus", type: "katakana" },
+          { jp: "バスで学校へ行く", kana: "バスでがっこうへいく", romaji: "basu de gakkou e iku", vn: "Đến trường bằng xe buýt", type: "ví dụ" },
+          { jp: "バスを待つ", kana: "バスをまつ", romaji: "basu o matsu", vn: "Đợi xe buýt", type: "ví dụ" },
+          { jp: "観光バス", kana: "かんこうバス", romaji: "kankoubasu", vn: "Xe buýt du lịch", type: "ví dụ" },
+          { jp: "バス停", kana: "バスてい", romaji: "basutei", vn: "Trạm dừng xe buýt", type: "ví dụ" },
+
+          // 16. パーティー (Bữa tiệc)
+          { jp: "パーティー", kana: "パーティー", romaji: "paatii", vn: "bữa tiệc", alt: "party", type: "katakana" },
+          { jp: "誕生日パーティー", kana: "たんじょうびパーティー", romaji: "tanjoubipaatii", vn: "Tiệc sinh nhật", type: "ví dụ" },
+          { jp: "パーティーを開く", kana: "パーティーをひらく", romaji: "paatii o hiraku", vn: "Tổ chức tiệc", type: "ví dụ" },
+          { jp: "パーティーに行きます", kana: "パーティーにいきます", romaji: "paatii ni ikimasu", vn: "Tôi sẽ đi dự tiệc", type: "ví dụ" },
+          { jp: "クリスマスパーティー", kana: "クリスマスパーティー", romaji: "kurisumasupaatii", vn: "Tiệc Giáng sinh", type: "ví dụ" },
+
+          // 17. エレベーター (Thang máy)
+          { jp: "エレベーター", kana: "エレベーター", romaji: "erebeetaa", vn: "thang máy", alt: "elevator", type: "katakana" },
+          { jp: "エレベーターに乗る", kana: "エレベーターにのる", romaji: "erebeetaa ni noru", vn: "Đi thang máy", type: "ví dụ" },
+          { jp: "エレベーターで五階に行く", kana: "エレベーターでごかいにいく", romaji: "erebeetaa de gokai ni iku", vn: "Đi thang máy lên tầng 5", type: "ví dụ" },
+          { jp: "エレベーターが故障している", kana: "エレベーターがこしょうしている", romaji: "erebeetaa ga koshou shite iru", vn: "Thang máy đang bị hỏng", type: "ví dụ" },
+          { jp: "エレベーターを待つ", kana: "エレベーターをまつ", romaji: "erebeetaa o matsu", vn: "Đợi thang máy", type: "ví dụ" },
+
+          // 18. プレゼント (Quà tặng)
+          { jp: "プレゼント", kana: "プレゼント", romaji: "purezento", vn: "quà tặng", alt: "present", type: "katakana" },
+          { jp: "プレゼントをあげる", kana: "プレゼントをあげる", romaji: "purezento o ageru", vn: "Tặng quà", type: "ví dụ" },
+          { jp: "プレゼントをもらう", kana: "プレゼントをもらう", romaji: "purezento o morau", vn: "Nhận quà", type: "ví dụ" },
+          { jp: "母へのプレゼント", kana: "ははへのプレゼント", romaji: "haha e no purezento", vn: "Quà tặng cho mẹ", type: "ví dụ" },
+          { jp: "素敵なプレゼントですね", kana: "すてきなプレゼントですね", romaji: "suteki na purezento desu ne", vn: "Món quà tuyệt vời quá nhỉ", type: "ví dụ" },
+
+          // 19. ニュース (Tin tức)
+          { jp: "ニュース", kana: "ニュース", romaji: "nyuusu", vn: "tin tức", alt: "news", type: "katakana" },
+          { jp: "ニュースを見る", kana: "ニュースをみる", romaji: "nyuusu o miru", vn: "Xem tin tức", type: "ví dụ" },
+          { jp: "いいニュースを聞いた", kana: "いいニュースをきいた", romaji: "ii nyuusu o kiita", vn: "Tôi đã nghe một tin tốt", type: "ví dụ" },
+          { jp: "テレビのニュース", kana: "テレビのニュース", romaji: "terebi no nyuusu", vn: "Tin tức trên tivi", type: "ví dụ" },
+          { jp: "ニュースを読む", kana: "ニュースをよむ", romaji: "nyuusu o yomu", vn: "Đọc tin tức", type: "ví dụ" },
+
+          // 20. クラス (Lớp học)
+          { jp: "クラス", kana: "クラス", romaji: "kurasu", vn: "lớp học", alt: "class", type: "katakana" },
+          { jp: "日本語のクラス", kana: "にほんごのクラス", romaji: "nihongo no kurasu", vn: "Lớp học tiếng Nhật", type: "ví dụ" },
+          { jp: "クラスメート", kana: "クラスメート", romaji: "kurasumeeto", vn: "Bạn cùng lớp", type: "ví dụ" },
+          { jp: "クラスで一番", kana: "クラスでいちばん", romaji: "kurasu de ichiban", vn: "Nhất lớp", type: "ví dụ" },
+          { jp: "新しいクラス", kana: "あたらしいクラス", romaji: "atarashii kurasu", vn: "Lớp học mới", type: "ví dụ" }
+        ]
+      },
+      {
+        id: 4, name: "Kanji N5", emoji: "漢", jlpt: "N5",
+        words: [
+          {
+            jp: "日", kana: "にち・ひ", romaji: "nichi / hi", vn: "ngày / mặt trời", alt: "nhật", type: "kanji",
+            ex: [{ jp: "今日は何日ですか？", vn: "Hôm nay là ngày mấy?" }, { jp: "日曜日", vn: "Chủ nhật" }]
+          },
+          {
+            jp: "月", kana: "つき・げつ", romaji: "tsuki / getsu", vn: "tháng / mặt trăng", alt: "nguyệt", type: "kanji",
+            ex: [{ jp: "一月", vn: "Tháng Một" }, { jp: "月曜日", vn: "Thứ Hai" }]
+          },
+          {
+            jp: "山", kana: "やま", romaji: "yama", vn: "núi", alt: "sơn", type: "kanji",
+            ex: [{ jp: "富士山", vn: "Núi Phú Sĩ" }, { jp: "山に登る", vn: "leo núi" }]
+          },
+          {
+            jp: "川", kana: "かわ", romaji: "kawa", vn: "sông", alt: "xuyên", type: "kanji",
+            ex: [{ jp: "川で泳ぐ", vn: "bơi dưới sông" }, { jp: "神奈川", vn: "Kanagawa" }]
+          },
+          {
+            jp: "水", kana: "みず", romaji: "mizu", vn: "nước", alt: "thủy", type: "kanji",
+            ex: [{ jp: "水を飲む", vn: "uống nước" }, { jp: "水曜日", vn: "Thứ Tư" }]
+          },
+          {
+            jp: "火", kana: "ひ", romaji: "hi", vn: "lửa", alt: "hỏa", type: "kanji",
+            ex: [{ jp: "火曜日", vn: "Thứ Ba" }, { jp: "火事", vn: "đám cháy" }]
+          },
+          {
+            jp: "人", kana: "ひと・じん", romaji: "hito / jin", vn: "người", alt: "nhân", type: "kanji",
+            ex: [{ jp: "日本人", vn: "người Nhật" }, { jp: "あの人は誰ですか？", vn: "Người kia là ai?" }]
+          },
+          {
+            jp: "大", kana: "おお・だい", romaji: "oo / dai", vn: "lớn / đại", alt: "đại", type: "kanji",
+            ex: [{ jp: "大学", vn: "trường đại học" }, { jp: "大きい犬", vn: "con chó lớn" }]
+          },
+          {
+            jp: "小", kana: "ちい・しょう", romaji: "chii / shou", vn: "nhỏ / tiểu", alt: "tiểu", type: "kanji",
+            ex: [{ jp: "小学校", vn: "trường tiểu học" }, { jp: "小さい猫", vn: "con mèo nhỏ" }]
+          },
+          {
+            jp: "国", kana: "くに", romaji: "kuni", vn: "đất nước / quốc gia", alt: "quốc", type: "kanji",
+            ex: [{ jp: "どこの国ですか？", vn: "Bạn đến từ nước nào?" }, { jp: "外国語", vn: "tiếng nước ngoài" }]
+          },
+        ]
+      },
+      {
+        id: 5, name: "Gia đình", emoji: "👨‍👩‍👧", jlpt: "N5",
+        words: [
+          {
+            jp: "お父さん", kana: "おとうさん", romaji: "otousan", vn: "bố (lịch sự)", alt: "cha (gọi lịch sự)", type: "danh từ",
+            ex: [{ jp: "お父さんはどこにいますか？", vn: "Bố đang ở đâu?" }, { jp: "お父さん、ただいま", vn: "Bố ơi, con về rồi" }]
+          },
+          {
+            jp: "お母さん", kana: "おかあさん", romaji: "okaasan", vn: "mẹ (lịch sự)", alt: "mẹ (gọi lịch sự)", type: "danh từ",
+            ex: [{ jp: "お母さんが好き", vn: "Con yêu mẹ" }, { jp: "お母さん、おかえり", vn: "Mẹ ơi, chào mẹ về" }]
+          },
+          {
+            jp: "兄", kana: "あに", romaji: "ani", vn: "anh trai (của mình)", alt: "huynh", type: "danh từ",
+            ex: [{ jp: "兄は医者です", vn: "Anh tôi là bác sĩ" }, { jp: "兄に聞いてください", vn: "Xin hỏi anh tôi nhé" }]
+          },
+          {
+            jp: "姉", kana: "あね", romaji: "ane", vn: "chị gái (của mình)", alt: "tỷ", type: "danh từ",
+            ex: [{ jp: "姉は東京にいます", vn: "Chị tôi đang ở Tokyo" }, { jp: "姉のかばん", vn: "túi xách của chị tôi" }]
+          },
+          {
+            jp: "弟", kana: "おとうと", romaji: "otouto", vn: "em trai (của mình)", alt: "đệ", type: "danh từ",
+            ex: [{ jp: "弟は学生です", vn: "Em trai tôi là học sinh" }, { jp: "弟と遊ぶ", vn: "chơi với em trai" }]
+          },
+          {
+            jp: "妹", kana: "いもうと", romaji: "imouto", vn: "em gái (của mình)", alt: "muội", type: "danh từ",
+            ex: [{ jp: "妹はかわいい", vn: "Em gái tôi rất dễ thương" }, { jp: "妹の誕生日", vn: "sinh nhật em gái tôi" }]
+          },
+          {
+            jp: "友達", kana: "ともだち", romaji: "tomodachi", vn: "bạn bè", alt: "bằng hữu", type: "danh từ",
+            ex: [{ jp: "友達と映画を見た", vn: "Tôi đã xem phim với bạn" }, { jp: "新しい友達ができた", vn: "Tôi có thêm bạn mới" }]
+          },
+          {
+            jp: "家族", kana: "かぞく", romaji: "kazoku", vn: "gia đình", alt: "gia tộc", type: "danh từ",
+            ex: [{ jp: "家族が大切です", vn: "Gia đình rất quan trọng" }, { jp: "家族と旅行する", vn: "đi du lịch với gia đình" }]
+          },
+        ]
+      },
+      {
+        id: 6, name: "Thức ăn", emoji: "🍱", jlpt: "N5",
+        words: [
+          {
+            jp: "ご飯", kana: "ごはん", romaji: "gohan", vn: "cơm / bữa ăn", alt: "cơm nấu", type: "danh từ",
+            ex: [{ jp: "ご飯を食べましょう", vn: "Hãy ăn cơm nào" }, { jp: "朝ご飯", vn: "bữa sáng" }]
+          },
+          {
+            jp: "水", kana: "みず", romaji: "mizu", vn: "nước lạnh", alt: "nước (uống)", type: "danh từ",
+            ex: [{ jp: "水をください", vn: "Cho tôi một ly nước" }, { jp: "水は体に良い", vn: "Nước tốt cho sức khỏe" }]
+          },
+          {
+            jp: "お茶", kana: "おちゃ", romaji: "ocha", vn: "trà", alt: "trà Nhật", type: "danh từ",
+            ex: [{ jp: "お茶を飲む", vn: "uống trà" }, { jp: "緑茶", vn: "trà xanh" }]
+          },
+          {
+            jp: "魚", kana: "さかな", romaji: "sakana", vn: "cá", alt: "cá (thực phẩm)", type: "danh từ",
+            ex: [{ jp: "魚が好きです", vn: "Tôi thích ăn cá" }, { jp: "焼き魚", vn: "cá nướng" }]
+          },
+          {
+            jp: "肉", kana: "にく", romaji: "niku", vn: "thịt", alt: "thịt (thực phẩm)", type: "danh từ",
+            ex: [{ jp: "肉を食べる", vn: "ăn thịt" }, { jp: "牛肉", vn: "thịt bò" }]
+          },
+          {
+            jp: "卵", kana: "たまご", romaji: "tamago", vn: "trứng", alt: "trứng gà", type: "danh từ",
+            ex: [{ jp: "卵を割る", vn: "đập trứng" }, { jp: "ゆで卵", vn: "trứng luộc" }]
+          },
+          {
+            jp: "パン", kana: "パン", romaji: "pan", vn: "bánh mì", alt: "từ tiếng Bồ Đào Nha", type: "danh từ",
+            ex: [{ jp: "パンを食べる", vn: "ăn bánh mì" }, { jp: "食パン", vn: "bánh mì sandwich" }]
+          },
+          {
+            jp: "寿司", kana: "すし", romaji: "sushi", vn: "sushi", alt: "món ăn truyền thống", type: "danh từ",
+            ex: [{ jp: "寿司を食べたい", vn: "Tôi muốn ăn sushi" }, { jp: "回転寿司", vn: "sushi băng chuyền" }]
+          },
+        ]
+      },
+      {
+        id: 7, name: "Màu sắc", emoji: "🎨", jlpt: "N5",
+        words: [
+          {
+            jp: "赤", kana: "あか", romaji: "aka", vn: "màu đỏ", alt: "đỏ", type: "danh từ",
+            ex: [{ jp: "赤いバラ", vn: "hoa hồng đỏ" }, { jp: "赤ちゃん", vn: "em bé" }]
+          },
+          {
+            jp: "青", kana: "あお", romaji: "ao", vn: "màu xanh lam", alt: "xanh / xanh lá", type: "danh từ",
+            ex: [{ jp: "青い空", vn: "bầu trời xanh" }, { jp: "青信号", vn: "đèn xanh" }]
+          },
+          {
+            jp: "白", kana: "しろ", romaji: "shiro", vn: "màu trắng", alt: "trắng", type: "danh từ",
+            ex: [{ jp: "白い雪", vn: "tuyết trắng" }, { jp: "白米", vn: "cơm trắng" }]
+          },
+          {
+            jp: "黒", kana: "くろ", romaji: "kuro", vn: "màu đen", alt: "đen", type: "danh từ",
+            ex: [{ jp: "黒い猫", vn: "con mèo đen" }, { jp: "黒板", vn: "bảng đen" }]
+          },
+          {
+            jp: "黄色", kana: "きいろ", romaji: "kiiro", vn: "màu vàng", alt: "vàng", type: "danh từ",
+            ex: [{ jp: "黄色い花", vn: "hoa màu vàng" }, { jp: "黄色い声", vn: "giọng the thé" }]
+          },
+          {
+            jp: "緑", kana: "みどり", romaji: "midori", vn: "màu xanh lá", alt: "lục / xanh lá", type: "danh từ",
+            ex: [{ jp: "緑の木", vn: "cây xanh" }, { jp: "緑茶", vn: "trà xanh" }]
+          },
+          {
+            jp: "茶色", kana: "ちゃいろ", romaji: "chairo", vn: "màu nâu", alt: "nâu (màu trà)", type: "danh từ",
+            ex: [{ jp: "茶色い犬", vn: "con chó màu nâu" }, { jp: "茶色の土", vn: "đất màu nâu" }]
+          },
+          {
+            jp: "ピンク", kana: "ピンク", romaji: "pinku", vn: "màu hồng", alt: "pink (ngoại lai)", type: "danh từ",
+            ex: [{ jp: "ピンクの桜", vn: "hoa anh đào hồng" }, { jp: "ピンクのドレス", vn: "váy màu hồng" }]
+          },
+        ]
+      },
+      {
+        id: 8, name: "Ngày & Giờ", emoji: "📅", jlpt: "N5",
+        words: [
+          {
+            jp: "今日", kana: "きょう", romaji: "kyou", vn: "hôm nay", alt: "ngày hôm nay", type: "danh từ",
+            ex: [{ jp: "今日は暑い", vn: "Hôm nay trời nóng" }, { jp: "今日は何曜日ですか？", vn: "Hôm nay là thứ mấy?" }]
+          },
+          {
+            jp: "明日", kana: "あした", romaji: "ashita", vn: "ngày mai", alt: "mai", type: "danh từ",
+            ex: [{ jp: "明日また来ます", vn: "Ngày mai tôi lại đến" }, { jp: "明日は休み", vn: "Ngày mai nghỉ" }]
+          },
+          {
+            jp: "昨日", kana: "きのう", romaji: "kinou", vn: "hôm qua", alt: "qua", type: "danh từ",
+            ex: [{ jp: "昨日映画を見た", vn: "Hôm qua tôi đã xem phim" }, { jp: "昨日は寒かった", vn: "Hôm qua trời lạnh" }]
+          },
+          {
+            jp: "今", kana: "いま", romaji: "ima", vn: "bây giờ", alt: "hiện tại", type: "danh từ",
+            ex: [{ jp: "今何時ですか？", vn: "Bây giờ là mấy giờ?" }, { jp: "今すぐ来てください", vn: "Hãy đến ngay bây giờ" }]
+          },
+          {
+            jp: "朝", kana: "あさ", romaji: "asa", vn: "buổi sáng", alt: "sáng sớm", type: "danh từ",
+            ex: [{ jp: "朝ご飯を食べる", vn: "ăn sáng" }, { jp: "朝早く起きる", vn: "thức dậy sớm buổi sáng" }]
+          },
+          {
+            jp: "夜", kana: "よる", romaji: "yoru", vn: "ban đêm", alt: "đêm tối", type: "danh từ",
+            ex: [{ jp: "夜ご飯", vn: "bữa tối" }, { jp: "夜遅く帰る", vn: "về nhà muộn" }]
+          },
+          {
+            jp: "週末", kana: "しゅうまつ", romaji: "shuumatsu", vn: "cuối tuần", alt: "thứ Bảy, Chủ Nhật", type: "danh từ",
+            ex: [{ jp: "週末に旅行する", vn: "đi du lịch vào cuối tuần" }, { jp: "週末は何をしますか？", vn: "Cuối tuần bạn làm gì?" }]
+          },
+          {
+            jp: "来月", kana: "らいげつ", romaji: "raigetsu", vn: "tháng sau", alt: "tháng tới", type: "danh từ",
+            ex: [{ jp: "来月日本に行く", vn: "Tháng sau tôi đi Nhật" }, { jp: "来月また会いましょう", vn: "Tháng sau gặp lại nhé" }]
+          },
+        ]
+      },
+    ];
+
+    // ─── STATE ────────────────────────────────────────────────────────────────────
+    const state = {
+      currentUnit: 0,
+      currentIndex: 0,
+      isFlipped: false,
+      words: [],
+      showExamples: true,
+      showRomaji: true,
+      autoFlip: false,
+      speechRate: 1.0,
+      streak: 1,
+      autoFlipTimer: null,
+    };
+
+    function loadState() {
+      try {
+        const s = localStorage.getItem('nihongo_v2');
+        if (s) {
+          const p = JSON.parse(s);
+          state.currentUnit = p.currentUnit ?? 0;
+          state.currentIndex = p.currentIndex ?? 0;
+          state.showExamples = p.showExamples ?? true;
+          state.showRomaji = p.showRomaji ?? true;
+          state.autoFlip = p.autoFlip ?? false;
+          state.speechRate = p.speechRate ?? 1.0;
+          state.streak = p.streak ?? 1;
+        }
+      } catch (e) { }
+    }
+    function saveState() {
+      try {
+        localStorage.setItem('nihongo_v2', JSON.stringify({
+          currentUnit: state.currentUnit,
+          currentIndex: state.currentIndex,
+          showExamples: state.showExamples,
+          showRomaji: state.showRomaji,
+          autoFlip: state.autoFlip,
+          speechRate: state.speechRate,
+          streak: state.streak,
+        }));
+      } catch (e) { }
+    }
+
+    // ─── CARD RENDER ──────────────────────────────────────────────────────────────
+    function updateCard(animate = true, direction = 'left') {
+      const word = state.words[state.currentIndex];
+      if (!word) return;
+
+      state.isFlipped = false;
+      clearAutoFlip();
+      document.getElementById('flipcard').classList.remove('flipped');
+
+      document.getElementById('jpWord').textContent = word.jp;
+      document.getElementById('kanaRow').textContent = word.kana !== word.jp ? word.kana : '';
+      document.getElementById('kanaRow').style.display = word.kana !== word.jp ? '' : 'none';
+      document.getElementById('romajiText').textContent = word.romaji;
+      document.getElementById('romajiText').style.display = state.showRomaji ? '' : 'none';
+      document.getElementById('wordType').textContent = word.type || 'từ';
+      document.getElementById('jlptBadge').textContent = word.jlpt || UNITS[state.currentUnit].jlpt || 'N5';
+
+      document.getElementById('vnMeaning').textContent = word.vn;
+      document.getElementById('vnAlt').textContent = word.alt || '';
+      document.getElementById('vnAlt').style.display = word.alt ? '' : 'none';
+
+      const exList = document.getElementById('examplesList');
+      exList.innerHTML = '';
+      if (state.showExamples && word.ex) {
+        word.ex.forEach(ex => {
+          const item = document.createElement('div');
+          item.className = 'example-item';
+          item.innerHTML = `<div class="example-jp">${ex.jp}</div><div class="example-vn">${ex.vn}</div>`;
+          exList.appendChild(item);
+        });
+      }
+
+      if (animate) {
+        const c = document.getElementById('cardContainer');
+        c.classList.remove('slide-left', 'slide-right');
+        void c.offsetWidth;
+        c.classList.add(direction === 'left' ? 'slide-left' : 'slide-right');
+        setTimeout(() => c.classList.remove('slide-left', 'slide-right'), 420);
+      }
+
+      if (state.autoFlip) {
+        state.autoFlipTimer = setTimeout(() => {
+          flipCard();
+        }, 3000);
+      }
+
+      updatePills();
+    }
+
+    function updateProgress() {
+      const unit = UNITS[state.currentUnit];
+      document.getElementById('unitLabel').textContent = `${unit.emoji} Bài ${unit.id} — ${unit.name}`;
+      document.getElementById('currentIdx').textContent = state.currentIndex + 1;
+      document.getElementById('totalWords').textContent = state.words.length;
+      const pct = ((state.currentIndex + 1) / state.words.length) * 100;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('streakCount').textContent = state.streak;
+    }
+
+    function updatePills() {
+      document.querySelectorAll('.ws-pill').forEach((p, i) => {
+        p.classList.toggle('active', i === state.currentUnit);
+      });
+    }
+
+    // ─── NAVIGATION ───────────────────────────────────────────────────────────────
+    function nextWord() {
+      if (state.currentIndex < state.words.length - 1) {
+        state.currentIndex++;
+        state.streak = Math.min(state.streak + 1, 999);
+        updateCard(true, 'left');
+        updateProgress();
+        saveState();
+      } else {
+        showToast('🎉 Hoàn thành bài học!');
+      }
+    }
+    function prevWord() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        updateCard(true, 'right');
+        updateProgress();
+        saveState();
+      } else {
+        showToast('Đây là từ đầu tiên');
+      }
+    }
+    function flipCard() {
+      state.isFlipped = !state.isFlipped;
+      document.getElementById('flipcard').classList.toggle('flipped', state.isFlipped);
+    }
+    function clearAutoFlip() {
+      if (state.autoFlipTimer) { clearTimeout(state.autoFlipTimer); state.autoFlipTimer = null; }
+    }
+
+    // ─── LOAD UNIT ────────────────────────────────────────────────────────────────
+    function loadUnit(idx) {
+      state.currentUnit = idx;
+      state.currentIndex = 0;
+      state.words = [...UNITS[idx].words];
+      updateCard(false);
+      updateProgress();
+      saveState();
+    }
+
+    // ─── SPEECH ───────────────────────────────────────────────────────────────────
+    function speakWord() {
+      if (!window.speechSynthesis) { showToast('Trình duyệt không hỗ trợ TTS'); return; }
+      const word = state.words[state.currentIndex];
+      if (!word) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(word.jp);
+      utter.lang = 'ja-JP';
+      utter.rate = state.speechRate;
+      const btn = document.getElementById('speakerBtn');
+      btn.classList.add('speaking');
+      utter.onend = utter.onerror = () => btn.classList.remove('speaking');
+      window.speechSynthesis.speak(utter);
+    }
+
+    // ─── SETTINGS ─────────────────────────────────────────────────────────────────
+    function openSettings() {
+      document.getElementById('modalOverlay').classList.add('open');
+      buildUnitGrid();
+    }
+    function closeSettings() {
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+    function buildUnitGrid() {
+      const grid = document.getElementById('unitGrid');
+      grid.innerHTML = '';
+      UNITS.forEach((u, i) => {
+        const btn = document.createElement('div');
+        btn.className = 'unit-btn' + (i === state.currentUnit ? ' active' : '');
+        btn.innerHTML = `<span class="unit-emoji">${u.emoji}</span><span>${u.name}</span>`;
+        btn.addEventListener('click', () => {
+          loadUnit(i);
+          closeSettings();
+          showToast(`${u.emoji} ${u.name}`);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    // ─── SHUFFLE / RESET ──────────────────────────────────────────────────────────
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+    }
+    function shuffleWords() {
+      shuffleArray(state.words);
+      state.currentIndex = 0;
+      updateCard(true);
+      updateProgress();
+      closeSettings();
+      showToast('🔀 Đã xáo trộn từ vựng!');
+    }
+    function resetProgress() {
+      loadUnit(state.currentUnit);
+      closeSettings();
+      showToast('↩ Đã đặt lại tiến trình');
+    }
+
+    // ─── TOAST ────────────────────────────────────────────────────────────────────
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // ─── TOUCH / SWIPE ────────────────────────────────────────────────────────────
+    let tx = 0, ty = 0;
+    const scene = document.getElementById('scene');
+    scene.addEventListener('touchstart', e => {
+      tx = e.touches[0].clientX;
+      ty = e.touches[0].clientY;
+    }, { passive: true });
+    scene.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - tx;
+      const dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        dx < 0 ? nextWord() : prevWord();
+      }
+    }, { passive: true });
+
+    // ─── EVENT LISTENERS ──────────────────────────────────────────────────────────
+    document.getElementById('flipcard').addEventListener('click', flipCard);
+    document.getElementById('speakerBtn').addEventListener('click', e => { e.stopPropagation(); speakWord(); });
+    document.getElementById('nextBtn').addEventListener('click', nextWord);
+    document.getElementById('prevBtn').addEventListener('click', prevWord);
+    document.getElementById('settingsBtn').addEventListener('click', openSettings);
+    document.getElementById('modalOverlay').addEventListener('click', e => {
+      if (e.target === document.getElementById('modalOverlay')) closeSettings();
+    });
+
+    // Pills
+    document.querySelectorAll('.ws-pill').forEach((pill, i) => {
+      pill.addEventListener('click', () => {
+        loadUnit(i);
+        showToast(`${UNITS[i].emoji} ${UNITS[i].name}`);
+      });
+    });
+
+    // Toggles
+    document.getElementById('examplesToggle').addEventListener('click', function () {
+      state.showExamples = !state.showExamples;
+      this.classList.toggle('on', state.showExamples);
+      updateCard(false); saveState();
+    });
+    document.getElementById('romajiToggle').addEventListener('click', function () {
+      state.showRomaji = !state.showRomaji;
+      this.classList.toggle('on', state.showRomaji);
+      document.getElementById('romajiText').style.display = state.showRomaji ? '' : 'none';
+      saveState();
+    });
+    document.getElementById('autoFlipToggle').addEventListener('click', function () {
+      state.autoFlip = !state.autoFlip;
+      this.classList.toggle('on', state.autoFlip);
+      if (!state.autoFlip) clearAutoFlip();
+      saveState();
+      showToast(state.autoFlip ? '⏱ Tự lật sau 3 giây' : '⏱ Tắt tự lật');
+    });
+
+    document.getElementById('speedSlider').addEventListener('input', function () {
+      state.speechRate = parseFloat(this.value);
+      document.getElementById('speedLabel').textContent = `Tốc độ (${state.speechRate.toFixed(1)}×)`;
+      saveState();
+    });
+
+    document.getElementById('shuffleBtn').addEventListener('click', shuffleWords);
+    document.getElementById('resetBtn').addEventListener('click', resetProgress);
+
+    // Keyboard nav
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') nextWord();
+      else if (e.key === 'ArrowLeft') prevWord();
+      else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flipCard(); }
+      else if (e.key === 's' || e.key === 'S') speakWord();
+    });
+
+    // ─── INIT ─────────────────────────────────────────────────────────────────────
+    loadState();
+    state.words = [...UNITS[state.currentUnit].words];
+    if (state.currentIndex >= state.words.length) state.currentIndex = 0;
+
+    // Sync UI
+    document.getElementById('examplesToggle').classList.toggle('on', state.showExamples);
+    document.getElementById('romajiToggle').classList.toggle('on', state.showRomaji);
+    document.getElementById('autoFlipToggle').classList.toggle('on', state.autoFlip);
+    document.getElementById('speedSlider').value = state.speechRate;
+    document.getElementById('speedLabel').textContent = `Tốc độ (${state.speechRate.toFixed(1)}×)`;
+
+    updateCard(false);
+    updateProgress();
+    updatePills();
+
+    setTimeout(() => showToast('👆 Nhấn thẻ để lật · Vuốt để chuyển'), 900);
+  </script>
+</body>
+
+</html>
